@@ -1,0 +1,19 @@
+# Godot 4 导入缓存（换机器打开项目时会自动重建）
+.godot/
+*.import
+*.md5
+*.ctex
+
+# 美术/音效迭代时的预览产物，游戏运行不依赖
+preview_*/
+
+# 编辑器本地配置
+.vscode/
+
+# 未使用的字体变体（代码只加载 zh_hans 一份）
+assets/fonts/fusion-pixel-12px-proportional-ja.ttf
+assets/fonts/fusion-pixel-12px-proportional-ko.ttf
+assets/fonts/fusion-pixel-12px-proportional-latin.ttf
+assets/fonts/fusion-pixel-12px-proportional-zh_hant.ttf
+assets/fonts/fusion-pixel-12px-proportional-zh_hk.ttf
+assets/fonts/fusion-pixel-12px-proportional-zh_tw.ttf
