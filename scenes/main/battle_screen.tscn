@@ -1,0 +1,283 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/battle_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/battle_bg_banner.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/bust_stone.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/bust_wood.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/hp_frame.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/hp_fill.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/textures/battle_bg_table.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/textures/btn_roll.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/textures/btn_end.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/textures/btn_rule.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/textures/icon_shield.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/textures/battle_bg_bar.png" id="12"]
+
+[sub_resource type="StyleBoxFlat" id="SBF_log"]
+bg_color = Color(0.08, 0.06, 0.05, 0.75)
+
+[node name="Battle" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Banner" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 84.0
+texture = ExtResource("2")
+
+[node name="AiBust" type="TextureRect" parent="Banner"]
+offset_left = 24.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 46.0
+texture = ExtResource("3")
+
+[node name="AiName" type="Label" parent="Banner"]
+offset_left = 68.0
+offset_top = 4.0
+offset_right = 318.0
+offset_bottom = 20.0
+text = "对手"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.08, 1)
+theme_override_constants/outline_size = 3
+
+[node name="AiHpFrame" type="TextureRect" parent="Banner"]
+offset_left = 68.0
+offset_top = 24.0
+offset_right = 270.0
+offset_bottom = 38.0
+texture = ExtResource("5")
+
+[node name="AiHpBar" type="TextureProgressBar" parent="Banner/AiHpFrame"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 200.0
+offset_bottom = 12.0
+max_value = 100.0
+value = 100.0
+texture_progress = ExtResource("6")
+
+[node name="AiHpText" type="Label" parent="Banner/AiHpFrame"]
+offset_right = 200.0
+offset_bottom = 14.0
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="AiShield" type="Control" parent="Banner/AiHpFrame"]
+offset_left = 168.0
+offset_top = 0.0
+offset_right = 198.0
+offset_bottom = 14.0
+visible = false
+
+[node name="Icon" type="TextureRect" parent="Banner/AiHpFrame/AiShield"]
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 10.0
+offset_bottom = 13.0
+ignore_texture_size = true
+stretch_mode = 0
+texture = ExtResource("11")
+
+[node name="Num" type="Label" parent="Banner/AiHpFrame/AiShield"]
+offset_left = 11.0
+offset_top = 0.0
+offset_right = 29.0
+offset_bottom = 14.0
+text = "0"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="PlayerBust" type="TextureRect" parent="Banner"]
+offset_left = 584.0
+offset_top = 6.0
+offset_right = 616.0
+offset_bottom = 46.0
+texture = ExtResource("4")
+
+[node name="PlayerName" type="Label" parent="Banner"]
+offset_left = 400.0
+offset_top = 4.0
+offset_right = 570.0
+offset_bottom = 20.0
+text = "你"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.98, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.08, 1)
+theme_override_constants/outline_size = 3
+
+[node name="PlayerHpFrame" type="TextureRect" parent="Banner"]
+offset_left = 368.0
+offset_top = 24.0
+offset_right = 570.0
+offset_bottom = 38.0
+texture = ExtResource("5")
+
+[node name="PlayerHpBar" type="TextureProgressBar" parent="Banner/PlayerHpFrame"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 200.0
+offset_bottom = 12.0
+max_value = 100.0
+value = 100.0
+texture_progress = ExtResource("6")
+
+[node name="PlayerHpText" type="Label" parent="Banner/PlayerHpFrame"]
+offset_right = 200.0
+offset_bottom = 14.0
+text = "50/50"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="PlayerShield" type="Control" parent="Banner/PlayerHpFrame"]
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 14.0
+visible = false
+
+[node name="Icon" type="TextureRect" parent="Banner/PlayerHpFrame/PlayerShield"]
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 10.0
+offset_bottom = 13.0
+ignore_texture_size = true
+stretch_mode = 0
+texture = ExtResource("11")
+
+[node name="Num" type="Label" parent="Banner/PlayerHpFrame/PlayerShield"]
+offset_left = 11.0
+offset_top = 0.0
+offset_right = 29.0
+offset_bottom = 14.0
+text = "0"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="Table" type="TextureRect" parent="."]
+offset_top = 84.0
+offset_right = 640.0
+offset_bottom = 316.0
+texture = ExtResource("7")
+stretch_mode = 0
+
+[node name="ZoneLabel" type="Label" parent="Table"]
+offset_left = 16.0
+offset_top = 2.0
+offset_right = 346.0
+offset_bottom = 14.0
+text = "备战区（点击手牌骰子放入，不会被重投影响）"
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.95, 0.9, 0.78, 1)
+
+[node name="TableZone" type="Control" parent="Table"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 346.0
+offset_bottom = 60.0
+
+[node name="LogBox" type="RichTextLabel" parent="Table"]
+offset_left = 502.0
+offset_top = 2.0
+offset_right = 628.0
+offset_bottom = 106.0
+bbcode_enabled = true
+scroll_following = true
+theme_override_font_sizes/normal_font_size = 8
+theme_override_styles/normal = SubResource("SBF_log")
+
+[node name="ActionBar" type="GridContainer" parent="Table"]
+offset_left = 40.0
+offset_top = 50.0
+offset_right = 604.0
+offset_bottom = 118.0
+columns = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="AiReveal" type="Control" parent="Table"]
+offset_left = 110.0
+offset_top = 50.0
+offset_right = 530.0
+offset_bottom = 118.0
+
+[node name="HandZone" type="Control" parent="Table"]
+offset_left = 110.0
+offset_top = 150.0
+offset_right = 530.0
+offset_bottom = 194.0
+
+[node name="Bottom" type="Control" parent="."]
+offset_top = 316.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="BottomBg" type="TextureRect" parent="Bottom"]
+offset_right = 640.0
+offset_bottom = 44.0
+texture = ExtResource("12")
+
+[node name="RollsLabel" type="Label" parent="Bottom"]
+offset_left = 140.0
+offset_top = 12.0
+offset_right = 260.0
+offset_bottom = 44.0
+text = "剩余次数：3"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.95, 0.9, 0.78, 1)
+
+[node name="RollBtn" type="TextureButton" parent="Bottom"]
+offset_left = 250.0
+offset_top = 0.0
+offset_right = 380.0
+offset_bottom = 44.0
+ignore_texture_size = true
+stretch_mode = 0
+disabled = true
+texture_normal = ExtResource("8")
+
+[node name="EndBtn" type="TextureButton" parent="Bottom"]
+offset_left = 500.0
+offset_top = 4.0
+offset_right = 604.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+disabled = true
+texture_normal = ExtResource("9")
+
+[node name="RuleBtn" type="TextureButton" parent="Bottom"]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+texture_normal = ExtResource("10")
+
+[node name="PauseBtn" type="Button" parent="Bottom"]
+offset_left = 52.0
+offset_top = 8.0
+offset_right = 112.0
+offset_bottom = 36.0
+text = "暂停"
+theme_override_font_sizes/font_size = 10
